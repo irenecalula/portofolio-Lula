@@ -11,8 +11,8 @@
 <meta property="og:site_name" content="Irene Calula">
 <meta property="og:title" content="Personal Portfolio — Irene Calula">
 <meta property="og:description" content="Explore my projects, skills, experiences, and creative journey.">
-<meta property="og:url" content="https://irenecalula.github.io/portofolio-Lula/">
-<meta property="og:image" content="https://irenecalula.github.io/portofolio-Lula/foto/portfolio-preview.png">
+<meta property="og:url" content="https://portfolio-irenecalula.netlify.app/">
+<meta property="og:image" content="https://portfolio-irenecalula.netlify.app/foto/portfolio-preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -370,9 +370,8 @@ html,body{overflow-x:clip}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* =====================================================================
-   EDIT DI SINI SAJA. Semua tulisan dan foto website ada di blok SITE ini.
-   ===================================================================== */
+
+   
 const SITE = {
   name: "Irene Calula Tiara Palobo",
   navName: "Irene Calula | Personal Portfolio",
@@ -428,11 +427,10 @@ const SITE = {
     { title: "Feed sosmed",         cat: "Desain", photo: "foto/feed-sosmed.jpg",          ratio: "3/4",  note: "Rangkaian feed Instagram yang konsisten dan cohesive." }
   ],
 
-  /* Web buatanmu. Ganti text dan tags sesukamu. */
   web: {
     title: "IdealPhone",
     url: "https://idealphone.nfy.fyi/",
-    photo: "foto/idealphone-preview.jpg",   /* screenshot tampilan website */
+    photo: "foto/idealphone-preview.jpg",   
     label: "Proyek web · deploy sendiri",
     text: "Website e-commerce katalog iPhone yang dikembangkan sebagai proyek tugas kewirausahaan melalui kerja sama dengan mitra. Website ini menyediakan katalog jual beli iPhone, informasi spesifikasi dan kondisi unit, harga, serta fitur admin untuk mengelola data produk dan katalog.",
     tags: ["Website Kerjasama dengan Mitra UMKM", "Deploy sendiri"]
@@ -492,7 +490,6 @@ const SITE = {
 
   cta: { label: "Yuk diskusi", note: "Soal tarif, kita ngobrol sesuai kebutuhan ya" },
 
-  // guidebook layanan (PDF). Link Google Drive guidebook (PDF). Ganti link di sini dan di chip kontak kalau pindah
   guide: { label: "Lihat guidebook", note: "Paket, harga, dan alur order (PDF)", file: "https://drive.google.com/drive/folders/1wQ-wtOx-6UmYEQw90gHp7k0VQVFPaL44?usp=sharing" },
 
   contact: {
@@ -514,7 +511,6 @@ const SITE = {
   }
 };
 
-/* ====================== batas area edit ====================== */
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -886,7 +882,6 @@ renderHero(); renderAbout(); renderWorks(); renderWeb(); renderCollabs(); render
     upd();
   }
 
-  /* lily kecil di hero, bisa di-tap */
   const stack = $("#stack");
   if (stack) ["a", "b"].forEach(c => {
     const l = document.createElement("span");
@@ -895,7 +890,6 @@ renderHero(); renderAbout(); renderWorks(); renderWeb(); renderCollabs(); render
     stack.append(l);
   });
 
-  /* kelopak jatuh pas klik */
   function burst(x, y) {
     if (RM) return;
     for (let i = 0; i < 8; i++) {
@@ -917,7 +911,6 @@ renderHero(); renderAbout(); renderWorks(); renderWeb(); renderCollabs(); render
     burst(x, y);
   });
 
-  /* muncul pelan pas di-scroll */
   if (!RM && "IntersectionObserver" in window) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
     document.querySelectorAll(".shead,.ticket,.note,.card,.webp .phone").forEach((el, i) => {
