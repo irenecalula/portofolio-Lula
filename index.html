@@ -492,6 +492,9 @@ const SITE = {
 
   cta: { label: "Yuk diskusi", note: "Soal tarif, kita ngobrol sesuai kebutuhan ya" },
 
+  // guidebook layanan (PDF). Link Google Drive guidebook (PDF). Ganti link di sini dan di chip kontak kalau pindah
+  guide: { label: "Lihat guidebook", note: "Paket, harga, dan alur order (PDF)", file: "https://drive.google.com/drive/folders/1wQ-wtOx-6UmYEQw90gHp7k0VQVFPaL44?usp=sharing" },
+
   contact: {
     email: "irenecalula10@gmail.com",
     whatsapp: "6282349636717",
@@ -499,12 +502,14 @@ const SITE = {
     waTemplates: [
       { label: "Kenalan", text: "Halo Lula, aku baru lihat portofoliomu dan ingin berkenalan. Boleh ngobrol sebentar ya?" },
       { label: "Ngobrol dulu", text: "Halo Lula, aku sudah lihat portofoliomu dan tertarik buat ngobrol lebih lanjut. Boleh tanya-tanya soal desain, data, atau modeling?" },
+      { label: "Order jasa", text: "Halo Lula, aku sudah baca guidebook layanannya dan mau order. Jasa yang diminati: (website / desain Canva / edit CapCut). Kebutuhanku: (tulis di sini)" },
       { label: "Ajak kerja sama", text: "Halo Lula, aku lihat portofoliomu dan tertarik ngajak kerja sama. Bisa kita bahas proyeknya? Gambaran singkatnya: (tulis di sini)" }
     ],
     note: "Lagi open buat proyek freelance dan part-time: data dan dashboard, desain, konten, humas, administrasi, sampai model foto. Kirim brief singkat aja ya, nanti aku balas secepatnya!",
     links: [
       { label: "Instagram", url: "https://instagram.com/irenecalula" },
-      { label: "TikTok",    url: "https://tiktok.com/@saveasirene" }
+      { label: "TikTok",    url: "https://tiktok.com/@saveasirene" },
+      { label: "Guidebook (PDF)", url: "https://drive.google.com/drive/folders/1wQ-wtOx-6UmYEQw90gHp7k0VQVFPaL44?usp=sharing" }
     ]
   }
 };
@@ -721,7 +726,9 @@ function renderServices() {
     SITE.services.map(s =>
       '<div class="card"><div class="chead"><span class="charm">' + (CHARM[s.icon] || CHARM.heart) + '</span><span class="lvl ' + esc(s.tone || "sage") + '">' + esc(s.level) + "</span></div><h3>" + esc(s.title) + "</h3><p>" + esc(s.text) + "</p></div>"
     ).join("") +
-    '</div><div class="rate"><a class="btn" href="#kontak">' + esc(SITE.cta.label) + '</a><span class="eyebrow">' + esc(SITE.cta.note) + "</span></div></div>";
+    '</div><div class="rate"><a class="btn" href="#kontak">' + esc(SITE.cta.label) + '</a>' +
+    (SITE.guide && SITE.guide.file ? '<a class="btn ghost" href="' + esc(SITE.guide.file) + '" target="_blank" rel="noopener">' + esc(SITE.guide.label) + '</a>' : "") +
+    '<span class="eyebrow">' + esc(SITE.cta.note) + "</span></div></div>";
 }
 
 function waBlock() {
